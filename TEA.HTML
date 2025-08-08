@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <title>ചായ വേണോ? 🤪</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #fff8dc;
+      padding: 20px;
+      text-align: center;
+    }
+    #container {
+      max-width: 400px;
+      margin: auto;
+      background: #ffe4b5;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px #daa520;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #d2691e;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #a0522d;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h1>ചായ വേണോ? 🤪</h1>
+    <div id="messages"></div>
+    <button onclick="clearMessages()">ഇല്ല, ഇതു നീക്കം ചെയ്യൂ!</button>
+  </div>
+
+  <script>
+    const container = document.getElementById('messages');
+
+    // 100 തവണ "ചായ വേണോ?" കൂട്ടിച്ചേർക്കും
+    for(let i = 1; i <= 100; i++) {
+      const p = document.createElement('p');
+      p.textContent = `${i} - ചായ വേണോ? ☕️`;
+      container.appendChild(p);
+    }
+
+    function clearMessages() {
+      container.innerHTML = '<p>ചായ കിട്ടിയില്ലല്ലോ, ഇനി കൊള്ളാം 😅</p>';
+    }
+  </script>
+</body>
+</html>

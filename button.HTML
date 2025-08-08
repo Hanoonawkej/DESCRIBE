@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DO NOT PRESS</title>
+  <style>
+    body {
+      font-family: Comic Sans MS, cursive;
+      background-color: pink;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    button {
+      font-size: 24px;
+      padding: 20px;
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 5px #999;
+    }
+
+    button:active {
+      box-shadow: 0 2px #666;
+      transform: translateY(4px);
+    }
+  </style>
+</head>
+<body>
+  <h1>🚨 WARNING: DO NOT PRESS THE BUTTON 🚨</h1>
+  <button onclick="doNothing()">PRESS ME</button>
+
+  <p id="result" style="margin-top: 30px; font-size: 20px;"></p>
+
+  <script>
+    function doNothing() {
+      document.getElementById("result").innerText = "You were told not to press it 😑";
+    }
+  </script>
+</body>
+</html>

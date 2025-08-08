@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Useless Person Describer</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background-color: #f0f0f0;
+      text-align: center;
+      padding: 50px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    #description {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🤖 Useless Person Describer</h1>
+  <p>Type a name and reveal the *truth* 😏</p>
+
+  <input type="text" id="nameInput" placeholder="Enter a name...">
+  <button onclick="describePerson()">Describe</button>
+
+  <div id="description"></div>
+
+  <script>
+    function describePerson() {
+      const name = document.getElementById('nameInput').value.trim().toLowerCase();
+      const output = document.getElementById('description');
+
+      const descriptions = {
+        "hanoona": "👑 Bossy girl who acts like she owns the world. Selfish but somehow iconic.",
+        "hiba": "🌀 Selfish, weird, but lowkey cute. A mystery wrapped in sass.",
+        "najiya": "🐭 Shy like a kitten. You probably won’t hear her but she’s watching everything."
+      };
+
+      if (descriptions[name]) {
+        output.innerHTML = `<strong>${name.charAt(0).toUpperCase() + name.slice(1)}:</strong> ${descriptions[name]}`;
+      } else {
+        output.innerHTML = "🤷‍♀️ No data found. This person might be a ghost or just boring.";
+      }
+    }
+  </script>
+
+</body>
+</html>

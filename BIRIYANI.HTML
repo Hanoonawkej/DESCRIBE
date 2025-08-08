@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BIRIYANI vs APPAM</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #ffe5b4, #fff8dc);
+            font-family: 'Comic Sans MS', cursive;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #d2691e;
+            text-shadow: 2px 2px 5px #aaa;
+        }
+        .food-container {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin-top: 50px;
+        }
+        .food {
+            border: 5px dotted #ff6347;
+            padding: 20px;
+            width: 200px;
+            background-color: #fffacd;
+            box-shadow: 0 0 10px #ccc;
+            animation: rotate 10s infinite linear;
+        }
+        .food h2 {
+            font-size: 24px;
+            color: #8b0000;
+        }
+        .food p {
+            font-style: italic;
+        }
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>BIRIYANI vs APPAM 🍚🥞</h1>
+    <div class="food-container">
+        <div class="food">
+            <h2>🍗 Biriyani</h2>
+            <p>Rice + Masala + Meat = Happiness</p>
+            <p>Smells like victory.</p>
+        </div>
+        <div class="food">
+            <h2>🥥 Appam</h2>
+            <p>Soft. Round. Coconut-y.</p>
+            <p>Breakfast of legends.</p>
+        </div>
+    </div>
+
+    <marquee behavior="scroll" direction="left" scrollamount="15" style="margin-top:50px; color:green; font-size:24px;">
+        Warning: Comparing Biriyani with Appam may cause hunger riots 😤
+    </marquee>
+
+</body>
+</html>

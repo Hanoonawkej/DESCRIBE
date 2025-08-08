@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Useless Brush</title>
+  <style>
+    canvas {
+      border: 1px solid black;
+      display: block;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="canvas" width="500" height="300"></canvas>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  canvas.addEventListener('mousemove', e => {
+    // Draw a random colored circle at mouse position
+    const x = e.offsetX;
+    const y = e.offsetY;
+    const radius = Math.random() * 20 + 5;
+    const r = Math.floor(Math.random()*256);
+    const g = Math.floor(Math.random()*256);
+    const b = Math.floor(Math.random()*256);
+
+    ctx.fillStyle = `rgba(${r},${g},${b},0.7)`;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Then immediately clear it — so it never really stays
+    setTimeout(() => {
+      ctx.clearRect(x - radius - 1, y - radius - 1, radius*2 + 2, radius*2 + 2);
+    }, 100);
+  });
+</script>
+
+<p style="text-align:center;">Move your mouse to “paint” — but it disappears instantly!</p>
+
+</body>
+</html>

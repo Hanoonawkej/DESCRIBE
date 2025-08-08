@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <title>ചായ വേണോ? - Variety</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: #fff0f5;
+      text-align: center;
+      padding: 30px;
+    }
+    button {
+      font-size: 18px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff69b4;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px #c71585;
+    }
+    button:active {
+      box-shadow: none;
+      position: relative;
+      top: 4px;
+    }
+    #response {
+      margin-top: 20px;
+      font-size: 24px;
+      color: #c71585;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <h1>ചായ വേണോ? ☕️</h1>
+  <button onclick="sayChai()">പറയൂ!</button>
+  <div id="response"></div>
+
+  <script>
+    const responses = [
+      "ചായ വേണം! 😍",
+      "ഇനി ചായ വേറെ എനിക്ക്! ☕️",
+      "അച്ചായ, ചായ വച്ചോ? 😅",
+      "നിനക്ക് ചായ വേണോ? ഞാൻ ഉറക്കമില്ല! 😴",
+      "ചായ ഉണ്ടെങ്കിൽ മാത്രം ഞാൻ ഇവിടെ ഇരിക്കും! 🤨",
+      "കാപ്പി പോകരുത്, ഞാന് ചായ ഇഷ്ടമാണ്! ☕",
+      "ഇനി ചായ വേണ്ട, കുളിരായി പോ! 🧊",
+    ];
+
+    function sayChai() {
+      const idx = Math.floor(Math.random() * responses.length);
+      document.getElementById('response').textContent = responses[idx];
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Useless ChatGPT 🤖 - April Fool's Edition</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #121212;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    #chatbox {
+      background: #1e1e1e;
+      width: 400px;
+      max-width: 90vw;
+      height: 500px;
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 10px #00ff99;
+    }
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      padding-right: 10px;
+    }
+    .message {
+      margin: 5px 0;
+      padding: 8px 12px;
+      border-radius: 15px;
+      max-width: 80%;
+      word-wrap: break-word;
+      font-size: 14px;
+    }
+    .user {
+      background: #00b894;
+      align-self: flex-end;
+      color: #fff;
+    }
+    .bot {
+      background: #0984e3;
+      align-self: flex-start;
+      color: #fff;
+    }
+    #inputArea {
+      display: flex;
+    }
+    #inputArea input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 20px 0 0 20px;
+      border: none;
+      font-size: 14px;
+      outline: none;
+    }
+    #inputArea button {
+      padding: 10px 20px;
+      border: none;
+      background: #00b894;
+      color: white;
+      font-weight: bold;
+      border-radius: 0 20px 20px 0;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    #inputArea button:hover {
+      background: #019875;
+    }
+  </style>
+</head>
+<body>
+  <div id="chatbox">
+    <div id="messages"></div>
+    <div id="inputArea">
+      <input id="userInput" type="text" placeholder="Ask me anything..." autocomplete="off" />
+      <button onclick="sendMessage()">Send</button>
+    </div>

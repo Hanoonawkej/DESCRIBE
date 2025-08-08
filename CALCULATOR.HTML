@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slow Fibonacci Calculator</title>
+</head>
+<body>
+    <h1>🐌 Slowest Fibonacci Calculator</h1>
+    <label for="fibInput">Enter Fibonacci Index (n):</label>
+    <input type="number" id="fibInput" min="0" value="10">
+    <button onclick="startSlowCalculation()">Calculate Slowly</button>
+
+    <p id="result">Result will appear here... eventually.</p>
+
+    <script>
+        // Intentionally slow delay (blocks CPU)
+        function slowDown(milliseconds) {
+            const start = Date.now();
+            while (Date.now() - start < milliseconds) {
+                // Burn CPU cycles doing nothing
+            }
+        }
+
+        // Recursive Fibonacci with deliberate slowness
+        function verySlowFib(n) {
+            slowDown(100); // Delay every call
+            if (n <= 1) return n;
+            return verySlowFib(n - 1) + verySlowFib(n - 2);
+        }
+
+        function startSlowCalculation() {
+            const n = parseInt(document.getElementById("fibInput").value);
+            document.getElementById("result").textContent = "Calculating... (might take forever)";
+            
+            // Start calculation after UI updates
+            setTimeout(() => {
+                const result = verySlowFib(n);
+                document.getElementById("result").textContent = `Fibonacci(${n}) = ${result}`;
+            }, 100);
+        }
+    </script>
+</body>
+</html>

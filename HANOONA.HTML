@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Useless Button</title>
+    <style>
+        body {
+            font-family: Comic Sans MS, cursive;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #fff9f0;
+        }
+        button {
+            padding: 20px 40px;
+            font-size: 20px;
+            border-radius: 10px;
+            background-color: #ffdfba;
+            border: none;
+            cursor: pointer;
+        }
+        #output {
+            margin-top: 30px;
+            font-size: 24px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>⚠️ Useless Button ⚠️</h1>
+    <button onclick="doSomethingWeird()">Click Me (or don't)</button>
+    <div id="output"></div>
+
+    <script>
+        const messages = [
+            "Nothing happened. Congrats!",
+            "You have unlocked absolutely nothing.",
+            "Button clicked. Universe unchanged.",
+            "Somewhere, a potato just blinked.",
+            "Your click was meaningless. 😌",
+            "Error 404: Purpose not found.",
+            "You just wasted 0.2 seconds. Worth it?",
+            "A chicken somewhere just laid an egg.",
+            "Loading... just kidding, it’s done.",
+            "This button does absolutely nothing. On purpose."
+        ];
+
+        function doSomethingWeird() {
+            const output = document.getElementById("output");
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            output.innerText = randomMessage;
+        }
+    </script>
+
+</body>
+</html>

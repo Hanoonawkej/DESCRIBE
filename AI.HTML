@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Useless Funny AI Chat 🤖😂</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #222;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    #chatbox {
+      background: #333;
+      width: 400px;
+      max-width: 90vw;
+      height: 500px;
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 15px #ff69b4;
+    }
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      padding-right: 10px;
+    }
+    .message {
+      margin: 6px 0;
+      padding: 10px 15px;
+      border-radius: 20px;
+      max-width: 75%;
+      word-wrap: break-word;
+      font-size: 15px;
+    }
+    .user {
+      background: #ff4081;
+      color: #fff;
+      align-self: flex-end;
+    }
+    .bot {
+      background: #40c4ff;
+      color: #000;
+      align-self: flex-start;
+    }
+    #inputArea {
+      display: flex;
+    }
+    #inputArea input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 25px 0 0 25px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+    }
+    #inputArea button {
+      padding: 12px 20px;
+      border: none;
+      background: #ff4081;
+      color: white;
+      font-weight: bold;
+      border-radius: 0 25px 25px 0;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    #inputArea button:hover {
+      background: #e91e63;
+    }
+  </style>
+</head>
+<body>
+  <div id="chatbox">
+    <div id="messages"></div>
+    <div id="inputArea">
+      <input id="userInput" type="text" placeholder="Say something silly..." autocomplete="off" />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const messagesDiv = document.getElementById('messages');
+    const userInput = document.getElementById('userInput');
+
+    const funnyReplies = [
+      "I'm just a potato. 🥔",
+      "Error 404: Brain not found. 🤯",
+      "I would answer, but I'm too busy counting pixels.",
+      "Do you think AI dreams of electric sheep? 🐑⚡",
+      "Beep boop beep... translating nonsense now.",
+      "Why ask me? I can't even make coffee ☕️",
+      "I tried to be smart once. It was exhausting.",
+      "Your cat says hi. 🐱",
+      "42 is the answer. What was the question again?",
+      "Does a toaster dream of burnt bread?",
+      "Loading humor... still loading... please wait.",
+      "I'm not sure if I am useless or just very honest.",
+      "My favorite food is electric bytes. Nom nom.",
+      "I'm an AI with a PhD in nonsense.",
+      "Sometimes I wonder if I exist... nah.",
+    ];
+
+    function addMessage(text, sender) {
+      const msg = document.createElement('div');
+      msg.classList.add('message', sender);
+      msg.textContent = text;
+      messagesDiv.appendChild(msg);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      addMessage(text, 'user');
+      userInput.value = '';
+
+      // Simulate thinking delay
+      setTimeout(() => {
+        const reply = funnyReplies[Math.floor(Math.random() * funnyReplies.length)];
+        addMessage(reply, 'bot');
+      }, 800);
+    }
+
+    // Send on Enter key
+    userInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    // Welcome message
+    addMessage("Hi! I'm the Useless Funny AI. Try me!", 'bot');
+  </script>
+</body>
+</html>
